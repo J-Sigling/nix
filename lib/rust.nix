@@ -76,8 +76,18 @@ in
           name = "Air";
           script = "/home/siglaz/.local/share/JetBrains/Toolbox/scripts/air";
         };
+        zeditor = {
+          name = "Zed";
+          script = "/home/siglaz/.nix-profile/bin/zeditor";
+          direct = true;
+        };
       };
       selectedIde = ides.${ide} or (throw "Unknown ide '${ide}', expected one of: ${lib.concatStringsSep ", " (builtins.attrNames ides)}");
+
+      # Zed ships an ELF binary rather than a bash wrapper, so run it directly.
+      launchCmd = if selectedIde.direct or false
+        then "exec ${selectedIde.script} \"$PWD\""
+        else "exec bash ${selectedIde.script} \"$PWD\"";
     in
     mkShell (extraEnv // {
       #Environment Variables
@@ -90,7 +100,7 @@ in
         (
           export LD_LIBRARY_PATH="${ideLibraryPath}"
           unset LD_PRELOAD
-          exec bash ${selectedIde.script} "$PWD"
+          ${launchCmd}
         ) >"/tmp/${selectedIde.name}-devshell.log" 2>&1 &
       '' + (if trimmedExtraShellHook != "" then "\n" + trimmedExtraShellHook else "");
     });

@@ -15,6 +15,7 @@
     unrar
     unzip
     cameractrls-gtk4
+    zed-editor
   ]
   ++ (with pkgsUnstable; [
     opencode
