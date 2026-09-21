@@ -3,34 +3,17 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
+
+    flake-parts.url = "github:hercules-ci/flake-parts";
+    import-tree.url = "github:vic/import-tree";
+
+    # The builder functions live in this repository's `lib` output.
+    # Update the owner/repo to your own fork if you renamed it.
     nix-lib.url = "github:j-sigling/nix";
   };
 
-  outputs = { self, nixpkgs, flake-utils, nix-lib }:
-    flake-utils.lib.eachDefaultSystem (system:
-      let
-        pkgs = nixpkgs.legacyPackages.${system};
-        blenderLib = nix-lib.lib.blender.${system};
-      in
-      {
-        devShells.default = blenderLib.mkBlenderShell {
-          # Add your project-specific customizations here
-          extraEnv = {
-            # Add environment variables here
-            # BLENDER_USER_SCRIPTS = "./scripts";
-          };
-          extraNativeBuildInputs = with pkgs; [
-            # Add build-time tools here
-          ];
-          extraBuildInputs = with pkgs; [
-            # Add runtime dependencies here
-            # python3
-          ];
-          extraShellHook = ''
-            # Add extra shell hook commands here
-          '';
-        };
-      }
-    );
+  outputs = inputs:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+      imports = [ (inputs.import-tree ./modules) ];
+    };
 }
