@@ -25,15 +25,12 @@
 
   # `perSystem` is a function-of-system: anything defined here is produced for
   # every system in `systems` and exposed as e.g. devShells.<system>.<name>.
-  perSystem = { pkgs, system, ... }: {
+  perSystem = { system, ... }: {
     # Provide a nixpkgs instance to per-system modules (dev shells, packages).
     # This mirrors `nixpkgs.config.allowUnfree = true` from the NixOS side.
     _module.args.pkgs = import inputs.nixpkgs {
       inherit system;
       config.allowUnfree = true;
     };
-
-    # Used by `nix fmt`.
-    formatter = pkgs.nixfmt-rfc-style;
   };
 }
