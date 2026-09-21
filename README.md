@@ -25,7 +25,7 @@ modules/                 Everything that makes up the flake.
   home.nix                 Publishes the Home Manager modules by name.
   nixos/                   NixOS feature modules (plain registry entries).
     common.nix               Nix settings, locale, audio, packages, ...
-    desktop.nix              X11 / Hyprland / blueman / nm-applet.
+    desktop.nix              X11 / Hyprland.
     greetd.nix               greetd + regreet display manager.
     nvidia.nix               NVIDIA driver (used only by `snake`).
     users/siglaz.nix         The user account.
@@ -38,7 +38,7 @@ modules/                 Everything that makes up the flake.
   _lib/                    Plain functions (skipped by import-tree).
     rust.nix  python.nix  blender.nix
   _home/                   Plain Home Manager modules (skipped too).
-    common.nix  packages.nix  hyprland.nix  waybar.nix
+    common.nix  packages.nix  hyprland.nix  noctalia.nix  noctalia/config.toml
   _hardware/               `nixos-generate-config` output (skipped too).
     nixos.nix  snake.nix
 

@@ -22,7 +22,7 @@ are *not* modules:
 
 ```
 modules/_lib/rust.nix        # a plain function, skipped
-modules/_home/waybar.nix     # a plain Home Manager module, skipped
+modules/_home/noctalia.nix   # a plain Home Manager module, skipped
 modules/_hardware/nixos.nix  # generated hardware report, skipped
 ```
 

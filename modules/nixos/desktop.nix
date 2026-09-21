@@ -18,11 +18,5 @@
       enable = true;
       xwayland.enable = true;
     };
-
-    # Networking applet
-    programs.nm-applet.enable = true;
-
-    # Bluetooth program
-    services.blueman.enable = true;
   };
 }

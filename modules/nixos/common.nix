@@ -7,7 +7,15 @@
 {
   flake.modules.nixos.common = { pkgs, ... }: {
     # Nix settings
-    nix.settings.experimental-features = [ "nix-command" "flakes" ];
+    nix.settings = {
+      experimental-features = [ "nix-command" "flakes" ];
+
+      # Prebuilt Noctalia binaries (see the `noctalia` input in flake.nix).
+      extra-substituters = [ "https://noctalia.cachix.org" ];
+      extra-trusted-public-keys = [
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      ];
+    };
     nixpkgs.config.allowUnfree = true;
     nixpkgs.config.permittedInsecurePackages = [
       "docker-28.5.2"
@@ -90,5 +98,9 @@
         icu
       ];
     };
+
+    # Power/battery reporting used by the desktop shell (Noctalia).
+    services.upower.enable = true;
+    services.power-profiles-daemon.enable = true;
   };
 }

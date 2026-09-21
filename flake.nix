@@ -21,6 +21,11 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
+
+    # Noctalia desktop shell. The `cachix` branch tracks the latest commit that
+    # is already built on their binary cache (see the substituter in
+    # modules/nixos/common.nix).
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
   };
 
   # ---------------------------------------------------------------------------

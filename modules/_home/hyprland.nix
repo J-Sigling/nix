@@ -1,21 +1,10 @@
 {
   # Hyprland configuration. Old home/siglaz/hyprland.nix.
-  pkgs,
+  # Wallpaper and the shell (bar/launcher/notifications) are handled by
+  # Noctalia (see modules/_home/noctalia.nix).
   ...
 }:
 {
-  home.packages = with pkgs; [
-      wofi # Wayland app launcher
-    ];
-
-    services.hyprpaper = {
-      enable = true;
-      settings = {
-        preload = [ "~/Pictures/nixoswallpaper.png" ];
-        wallpaper = [ "eDP-1,~/Pictures/nixoswallpaper.png" ];
-      };
-    };
-
     wayland.windowManager.hyprland = {
       enable = true;
       settings = {
@@ -40,20 +29,29 @@
 
         # Autostart
         exec-once = [
-          "nm-applet --indicator"
-          "blueman-applet"
+          "noctalia"
         ];
 
-        # Always open these apps on workspace 1
-        windowrulev2 = map (app: "workspace 1 silent, initialTitle:(${app})") [
+        # Noctalia's settings window floats.
+        windowrulev2 = [
+          "float, class:^(dev.noctalia.Noctalia)$"
+          "size 1080 920, class:^(dev.noctalia.Noctalia)$"
+        ] ++ map (app: "workspace 1 silent, initialTitle:(${app})") [
           "scrooge"
+        ];
+
+        # Blur Noctalia's surfaces and let Noctalia animate them itself.
+        layerrule = [
+          "blur, ^(noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher))$"
+          "ignorealpha 0.5, ^(noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher))$"
+          "noanim, ^(noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher))$"
         ];
 
         # Variables
         "$mainMod" = "SUPER";
         "$terminal" = "kitty";
         "$browser" = "brave";
-        "$launcher" = "wofi --show drun";
+        "$launcher" = "noctalia msg panel-toggle launcher";
 
         # Keybindings
         bind = [
@@ -62,7 +60,8 @@
           "$mainMod, B, exec, $browser"
           "$mainMod, S, exec, spotify"
           "$mainMod, D, exec, $launcher"
-          "$mainMod, U, exec, blueman-manager"
+          "$mainMod, Z, exec, noctalia msg settings-toggle"
+          "ALT, TAB, exec, noctalia msg window-switcher"
 
           # Window actions
           "$mainMod, C, killactive"
@@ -96,19 +95,18 @@
           "$mainMod, right, workspace, e+1"
           "$mainMod, left, workspace, e-1"
 
-          # Cycle through windows
-          "$mainMod, TAB, cyclenext"
-          "$mainMod SHIFT, TAB, cyclenext, prev"
+          # Noctalia control center (window switching is ALT+TAB)
+          "$mainMod, TAB, exec, noctalia msg panel-toggle control-center"
         ];
 
         # Media key bindings (bindl = binds that work even when locked)
         bindl = [
-          ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-          ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-          ", XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
+          ", XF86AudioMute, exec, noctalia msg volume-mute"
+          ", XF86AudioLowerVolume, exec, noctalia msg volume-down"
+          ", XF86AudioRaiseVolume, exec, noctalia msg volume-up"
           ", XF86AudioMicMute, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-          ", XF86MonBrightnessDown, exec, brightnessctl set 5%-"
-          ", XF86MonBrightnessUp, exec, brightnessctl set 5%+"
+          ", XF86MonBrightnessDown, exec, noctalia msg brightness-down"
+          ", XF86MonBrightnessUp, exec, noctalia msg brightness-up"
         ];
 
         # Mouse bindings

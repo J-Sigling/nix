@@ -18,6 +18,6 @@
     common = import ./_home/common.nix;
     packages = import ./_home/packages.nix;
     hyprland = import ./_home/hyprland.nix;
-    waybar = import ./_home/waybar.nix;
+    noctalia = import ./_home/noctalia.nix;
   };
 }

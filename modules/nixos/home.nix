@@ -10,6 +10,7 @@
   # pkgs-unstable is brought in as a module so the `pkgsUnstable` argument is
   # available here without `specialArgs`.
   self,
+  inputs,
   ...
 }:
 {
@@ -19,13 +20,13 @@
     ];
 
     home-manager.useGlobalPkgs = true;
-    home-manager.extraSpecialArgs = { inherit pkgsUnstable; };
+    home-manager.extraSpecialArgs = { inherit pkgsUnstable inputs; };
 
     home-manager.users.siglaz.imports = [
       ../_home/common.nix
       ../_home/packages.nix
       ../_home/hyprland.nix
-      ../_home/waybar.nix
+      ../_home/noctalia.nix
     ];
   };
 }

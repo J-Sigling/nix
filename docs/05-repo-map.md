@@ -19,7 +19,7 @@ modules/
 
   nixos/                  NixOS feature modules (published to flake.modules.nixos)
     common.nix              nix settings, locale, audio, bluetooth, docker, packages
-    desktop.nix             X11, Hyprland, blueman, nm-applet
+    desktop.nix             X11, Hyprland
     greetd.nix              greetd + regreet
     nvidia.nix              NVIDIA driver
     users/siglaz.nix        user account
@@ -34,7 +34,7 @@ modules/
   _lib/                   Plain builder functions (skipped by import-tree)
     rust.nix  python.nix  blender.nix
   _home/                  Plain Home Manager modules (skipped)
-    common.nix  packages.nix  hyprland.nix  waybar.nix
+    common.nix  packages.nix  hyprland.nix  noctalia.nix  noctalia/config.toml
   _hardware/              Generated hardware reports (skipped)
     nixos.nix  snake.nix
 
