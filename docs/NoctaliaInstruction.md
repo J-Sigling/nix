@@ -20,12 +20,11 @@ Log out and back in; Hyprland autostarts Noctalia.
 
 > **First rebuild only:** the Noctalia binary cache is configured through
 > `nix.settings`, which only takes effect *after* this activation. So the very
-> first rebuild may try to compile Noctalia. Pass the cache on that one run:
+> first rebuild may try to compile Noctalia. Pass the cache on that one run
+> (keep it on a single line — a `\` with trailing spaces breaks the shell):
 >
 > ```bash
-> sudo nixos-rebuild switch --flake .#snake \
->   --option extra-substituters https://noctalia.cachix.org \
->   --option extra-trusted-public-keys "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+> sudo nixos-rebuild switch --flake .#snake --option extra-substituters https://noctalia.cachix.org --option extra-trusted-public-keys "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
 > ```
 >
 > After that, `/etc/nix/nix.conf` contains the substituter and later rebuilds

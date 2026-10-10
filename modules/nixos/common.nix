@@ -68,6 +68,7 @@
       nixd
       kitty
       git
+      gh
       fzf
       zoxide
       jq
