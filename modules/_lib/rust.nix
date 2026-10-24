@@ -1,4 +1,4 @@
-{ nixpkgs, flake-utils, rust-overlay }:
+{ nixpkgs, nixpkgsUnstable, flake-utils, rust-overlay }:
 system:
 let
   overlays = [ (import rust-overlay) ];
@@ -6,15 +6,24 @@ let
     config.allowUnfree = true;
     inherit system overlays;
   };
+  unstablePkgs = import nixpkgsUnstable {
+    config.allowUnfree = true;
+    inherit system;
+  };
   rustToolchain = pkgs.rust-bin.nightly.latest.default.override {
     extensions = [ "rust-src" ];
     targets = [ "riscv32imac-unknown-none-elf" ];
   };
+  sccachePackage = unstablePkgs.sccache;
 in
 {
   # Function to create a Rust dev shell with additional packages
   mkRustShell = {
     ide ? "rustrover",
+    enableSccache ? true,
+    sccacheCacheSize ? "30G",
+    sccacheIdleTimeout ? 0,
+    sccacheBaseDirs ? [ "$HOME/RustroverProjects" "$HOME/.air/worktrees" ],
     extraBuildInputs ? [],
     extraNativeBuildInputs ? [],
     extraEnv ? {},
@@ -24,7 +33,7 @@ in
     let
       allNativeBuildInputs = [
         pkg-config
-      ] ++ extraNativeBuildInputs;
+      ] ++ lib.optionals enableSccache [ sccachePackage ] ++ extraNativeBuildInputs;
 
       allBuildInputs = [
         rustToolchain
@@ -32,6 +41,18 @@ in
         udev
         openssl
       ] ++ extraBuildInputs;
+
+      sccacheEnv = lib.optionalAttrs enableSccache {
+        RUSTC_WRAPPER = "sccache";
+        SCCACHE_CACHE_SIZE = sccacheCacheSize;
+        SCCACHE_IDLE_TIMEOUT = toString sccacheIdleTimeout;
+      };
+
+      sccacheBaseDirsHook = lib.optionalString enableSccache ''
+        if [ -z "''${SCCACHE_BASEDIRS:-}" ]; then
+          export SCCACHE_BASEDIRS="${lib.concatStringsSep ":" sccacheBaseDirs}"
+        fi
+      '';
 
       # X11/GUI libraries required to launch a desktop IDE (skiko/AWT) on NixOS,
       # where these are not available in the default library search paths.
@@ -112,13 +133,14 @@ in
         then "exec ${selectedIde.script} \"$PWD\""
         else "exec bash ${selectedIde.script} \"$PWD\"";
     in
-    mkShell (extraEnv // {
+    mkShell (sccacheEnv // extraEnv // {
       #Environment Variables
       LD_LIBRARY_PATH = lib.makeLibraryPath allBuildInputs;
       nativeBuildInputs = allNativeBuildInputs;
       buildInputs = allBuildInputs;
 
       shellHook = ''
+        ${sccacheBaseDirsHook}
         echo -e "\nStarting ${selectedIde.name} DevShell:\nloading..."
         (
           export LD_LIBRARY_PATH="${ideLibraryPath}"

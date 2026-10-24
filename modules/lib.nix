@@ -23,6 +23,7 @@
   flake.lib = inputs.flake-utils.lib.eachDefaultSystem (system: {
     rust = import ./_lib/rust.nix {
       inherit (inputs) nixpkgs flake-utils rust-overlay;
+      nixpkgsUnstable = inputs.nixpkgs-unstable;
     } system;
 
     python = import ./_lib/python.nix {

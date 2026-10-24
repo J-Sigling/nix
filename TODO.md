@@ -39,3 +39,16 @@ project stops copying it:
 - Keep the engine version in sync with the `engineVersion` in each project's
   `dagger.json`. Current pinned version: **0.21.10**.
 
+## JetBrains GUI libraries
+
+The X11/JCEF runtime libraries a JetBrains IDE (PyCharm/RustRover) needs on
+NixOS are duplicated across projects:
+
+- `modules/_lib/rust.nix` — `guiLibs` + `markdownPreviewLibs`
+- `SewerSnake_assets/flake.nix` — `jetbrainsLibs` (plus the launch pattern:
+  set `LD_LIBRARY_PATH`, unset `LD_PRELOAD`, run the Toolbox launcher).
+
+Factor them into one shared definition (e.g. `lib.jetbrains.libs`, or a
+`mkJetBrainsShell` helper) so every IDE-launching shell uses the same library
+list and `LD_LIBRARY_PATH`.
+
