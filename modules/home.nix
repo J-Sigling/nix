@@ -19,5 +19,6 @@
     packages = import ./_home/packages.nix;
     hyprland = import ./_home/hyprland.nix;
     noctalia = import ./_home/noctalia.nix;
+    music = import ./_home/music.nix;
   };
 }

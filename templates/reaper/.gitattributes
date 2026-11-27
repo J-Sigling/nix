@@ -1,0 +1,16 @@
+# REAPER stores projects as text. Normalise line endings in the repository so
+# diffs stay readable when the same project is opened on Linux and Windows.
+*.RPP            text eol=lf
+*.rpp            text eol=lf
+*.RTrackTemplate text eol=lf
+*.RfxChain       text eol=lf
+*.ReaperTheme    text eol=lf
+*.lua            text eol=lf
+
+# If you later decide to version audio, enable Git LFS and uncomment these.
+# (Run `git lfs install` once first.)
+# *.wav  filter=lfs diff=lfs merge=lfs -text
+# *.flac filter=lfs diff=lfs merge=lfs -text
+# *.aif  filter=lfs diff=lfs merge=lfs -text
+# *.aiff filter=lfs diff=lfs merge=lfs -text
+# *.mp3  filter=lfs diff=lfs merge=lfs -text

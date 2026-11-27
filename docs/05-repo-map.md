@@ -19,6 +19,7 @@ modules/
 
   nixos/                  NixOS feature modules (published to flake.modules.nixos)
     common.nix              nix settings, locale, audio, bluetooth, docker, packages
+    audio.nix               PipeWire JACK + realtime limits for music work
     desktop.nix             X11, Hyprland
     greetd.nix              greetd + regreet
     nvidia.nix              NVIDIA driver
@@ -34,14 +35,16 @@ modules/
   _lib/                   Plain builder functions (skipped by import-tree)
     rust.nix  python.nix  blender.nix
   _home/                  Plain Home Manager modules (skipped)
-    common.nix  packages.nix  hyprland.nix  noctalia.nix  noctalia/config.toml
+    common.nix  packages.nix  hyprland.nix  noctalia.nix  music.nix
+    noctalia/config.toml
   _hardware/              Generated hardware reports (skipped)
     nixos.nix  snake.nix
 
-templates/                Standalone dendritic starter flakes
+templates/                Starter flakes
   rust/    flake.nix  modules/flake.nix  modules/shell.nix
   python/  flake.nix  modules/flake.nix  modules/shell.nix
   blender/ flake.nix  modules/flake.nix  modules/shell.nix
+  reaper/  flake.nix  .gitignore  .gitattributes  README.md
   skills/dioxus/          OpenCode skill files
 
 docs/                     These guides

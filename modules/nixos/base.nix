@@ -10,6 +10,7 @@
   flake.modules.nixos.base = {
     imports = [
       self.modules.nixos.common
+      self.modules.nixos.audio
       self.modules.nixos.desktop
       self.modules.nixos.greetd
       self.modules.nixos.siglaz

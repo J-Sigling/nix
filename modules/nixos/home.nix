@@ -27,6 +27,7 @@
       ../_home/packages.nix
       ../_home/hyprland.nix
       ../_home/noctalia.nix
+      ../_home/music.nix
     ];
   };
 }

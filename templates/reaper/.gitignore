@@ -1,0 +1,22 @@
+# REAPER scratch and generated files
+*.reapeaks
+*.rpp-bak
+*.rpp-undo
+*.rpp-bak-*
+
+# Audio media is not tracked for now. Recordings go in media/, bounces in
+# renders/. Keep the directories themselves with .gitkeep.
+media/*
+!media/.gitkeep
+renders/*
+!renders/.gitkeep
+
+# Catch stray audio files dragged into the project root as well.
+*.wav
+*.flac
+*.aif
+*.aiff
+*.mp3
+
+# OS noise
+.DS_Store

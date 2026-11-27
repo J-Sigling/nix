@@ -13,6 +13,7 @@ Read them in order the first time.
 | 4 | [The dendritic pattern](04-dendritic-pattern.md) | Every file is a module; import-tree and the registry |
 | 5 | [Repository map](05-repo-map.md) | Exactly where things live and where to add new things |
 | 6 | [Migration notes](06-migration-notes.md) | What changed, why, and the equivalence proof |
+| 7 | [REAPER and Neural DSP](07-reaper-and-neural-dsp.md) | Native REAPER, yabridge, Wine 9.21, iLok, and Git-friendly song repos |
 | — | [Noctalia GUI ↔ Nix workflow](NoctaliaInstruction.md) | Configure the desktop shell in the GUI, export it into Nix |
 
 ## The one-sentence mental model
