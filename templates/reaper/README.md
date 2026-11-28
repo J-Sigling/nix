@@ -6,11 +6,23 @@ is intentionally kept out of Git for now.
 ## Open the project
 
 ```bash
-nix develop        # optional: pins the REAPER version used for this song
-reaper song.RPP
+nix develop
 ```
 
-Or launch REAPER normally and open `song.RPP`.
+This pins the REAPER version for this song and launches REAPER automatically.
+When REAPER exits, you are left in the project shell.
+
+Useful variants:
+
+```bash
+REAPER_NO_AUTOSTART=1 nix develop   # shell only, no REAPER
+nix develop -c nix ...              # run a command, no REAPER
+reaper song.RPP                     # system REAPER, outside the shell
+```
+
+The dev shell puts PipeWire's JACK client ahead of REAPER's bundled
+`libjack2`, so JACK works without a separate `jackd`. If JACK still fails,
+choose **ALSA** under **Options → Preferences → Audio → Device**.
 
 ## Layout
 

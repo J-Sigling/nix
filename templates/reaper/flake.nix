@@ -24,6 +24,23 @@
           reaper
           git
         ];
+
+        # REAPER's RPATH points at libjack2, which expects a real jackd. Put
+        # PipeWire's JACK client first so REAPER can create a JACK client.
+        # This is declarative on purpose: no environment setup in the hook.
+        LD_LIBRARY_PATH = "${pkgs.pipewire.jack}/lib";
+
+        # Launch REAPER when entering the shell. The hook sets no variables;
+        # `nix develop -c ...` is left alone because it is not interactive.
+        shellHook = ''
+          case "$-" in
+            *i*)
+              if [ -z "''${REAPER_NO_AUTOSTART:-}" ]; then
+                reaper
+              fi
+              ;;
+          esac
+        '';
       };
     };
 }
