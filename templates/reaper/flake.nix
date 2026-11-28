@@ -1,14 +1,7 @@
 {
   description = "REAPER song project";
 
-  # A song repo is not a code project, so this template is deliberately a plain
-  # flake instead of the dendritic flake-parts/import-tree setup used by the
-  # rust/python/blender templates.
-  #
-  # The pinned nixpkgs is what makes the session reproducible: `nix develop`
-  # gives you the REAPER version the song was last mixed with. The Windows
-  # plugin runtime (yabridge + Wine + the ~/.wine-neuraldsp prefix) stays
-  # machine-wide in the main NixOS configuration; do not duplicate it here.
+  # Pin nixpkgs so the song keeps the same REAPER version.
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
 
   outputs = { self, nixpkgs }:
@@ -25,13 +18,10 @@
           git
         ];
 
-        # REAPER's RPATH points at libjack2, which expects a real jackd. Put
-        # PipeWire's JACK client first so REAPER can create a JACK client.
-        # This is declarative on purpose: no environment setup in the hook.
+        # PipeWire's JACK client must come before REAPER's bundled libjack2.
         LD_LIBRARY_PATH = "${pkgs.pipewire.jack}/lib";
 
-        # Launch REAPER when entering the shell. The hook sets no variables;
-        # `nix develop -c ...` is left alone because it is not interactive.
+        # Launch REAPER when entering an interactive shell.
         shellHook = ''
           case "$-" in
             *i*)
