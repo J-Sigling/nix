@@ -7,6 +7,11 @@
 {
     wayland.windowManager.hyprland = {
       enable = true;
+
+      # home-manager's default flipped to "lua" for stateVersion >= 26.05.
+      # We keep the legacy hyprlang behaviour this config is written for.
+      configType = "hyprlang";
+
       settings = {
         # Monitor configuration
         monitor = [

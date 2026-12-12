@@ -11,7 +11,7 @@
     brave
     discord
     spotify
-    libreoffice-fresh
+    libreoffice
     hunspell
     hunspellDicts.uk_UA
     jetbrains-toolbox

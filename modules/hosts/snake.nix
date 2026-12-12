@@ -18,6 +18,9 @@
       # Machine-specific feature: NVIDIA driver.
       self.modules.nixos.nvidia
 
+      # Machine-specific feature: Steam/Proton gaming.
+      self.modules.nixos.gaming
+
       # home-manager itself is imported after the configuration, matching the
       # original flake.nix module order.
       inputs.home-manager.nixosModules.home-manager
