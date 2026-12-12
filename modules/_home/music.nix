@@ -5,16 +5,26 @@
   # not flake.modules.homeManager entries). It is imported by path from
   # modules/nixos/home.nix.
   #
-  # Wine is deliberately the `yabridge` variant: yabridge 5.1.1 does not work
-  # with Wine 9.22+ or 10.x, so `pkgs.wine` / `wineWow64Packages.stable` (10.0)
-  # and `wineWow64Packages.staging` (10.20) are the wrong choice here.
-  # `wineWowPackages.yabridge` is the exact build nixpkgs' yabridge is compiled
-  # against, so this adds no second Wine to the store; it just gives us the
-  # `wine` command for installers.
+  # Wine 11 (from nixpkgs-unstable). PACE/iLok License Support 6.x refuses to
+  # install on Wine 9.21/10.x: its custom actions call
+  # advapi32.SystemFunction036, which those builds do not implement, and its
+  # MSI requires the host to report Windows 10 (`VersionNT >= 1000`) rather
+  # than the 6.3 those builds report to unmanifested processes.
+  #
+  # The plugin *bridge* is still yabridge 5.1.1 from nixpkgs, which is built
+  # against its own Wine 9.21 and hardcodes that loader in the host binaries.
+  # That is intentional for now: installers get Wine 11, plugins keep the
+  # combination that nixpkgs' yabridge is known-good with. Moving the plugins
+  # to Wine 11 needs yabridge master (GUI embedding fix), which is a separate
+  # packaging job because the nixpkgs patches do not apply to master.
   pkgs,
+  pkgsUnstable,
   ...
 }:
 let
+  # Wine used for installers only (iLok, Neural DSP .exe files).
+  wine = pkgsUnstable.wineWow64Packages.staging;
+
   # Always talk to the same Wine prefix. Creating a new prefix produces a new
   # iLok machine ID and can consume an activation slot, so accidental prefixes
   # are expensive.
@@ -22,15 +32,15 @@ let
     if [ -z "''${WINEPREFIX:-}" ]; then
       export WINEPREFIX="$HOME/.wine-neuraldsp"
     fi
-    exec ${pkgs.wineWowPackages.yabridge}/bin/wine "$@"
+    exec ${wine}/bin/wine "$@"
   '';
 in
 {
-  home.packages = with pkgs; [
-    reaper
-    yabridge
-    yabridgectl
-    wineWowPackages.yabridge
+  home.packages = [
+    pkgs.reaper
+    pkgs.yabridge
+    pkgs.yabridgectl
+    wine
     wine-neuraldsp
   ];
 
