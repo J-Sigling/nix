@@ -26,7 +26,16 @@
           case "$-" in
             *i*)
               if [ -z "''${REAPER_NO_AUTOSTART:-}" ]; then
-                reaper
+                # REAPER's default startup restores the last project from
+                # ~/.config/REAPER/reaper.ini, ignoring the cwd. Always open
+                # whatever project lives in this folder instead.
+                shopt -s nullglob
+                projects=(*.RPP *.rpp)
+                if [ ''${#projects[@]} -gt 0 ]; then
+                  reaper "''${projects[0]}"
+                else
+                  reaper -new
+                fi
               fi
               ;;
           esac
