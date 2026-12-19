@@ -145,13 +145,15 @@ hl.layer_rule({
 -- Application shortcuts
 hl.bind("SUPER + K", hl.dsp.exec_cmd("kitty"))
 hl.bind("SUPER + B", hl.dsp.exec_cmd("brave"))
-hl.bind("SUPER + S", hl.dsp.exec_cmd("spotify"))
+hl.bind("SUPER + M", hl.dsp.exec_cmd("spotify"))
+hl.bind("SUPER + G", hl.dsp.exec_cmd("steam"))
+hl.bind("SUPER + C", hl.dsp.exec_cmd("discord"))
 hl.bind("SUPER + D", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
 hl.bind("SUPER + Z", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
 hl.bind("ALT + TAB", hl.dsp.exec_cmd("noctalia msg window-switcher"))
 
 -- Window actions
-hl.bind("SUPER + C", hl.dsp.window.close())
+hl.bind("SUPER + W", hl.dsp.window.close())
 hl.bind("SUPER + E", hl.dsp.exit())
 hl.bind("SUPER + O", hl.dsp.exec_cmd("hyprctl dispatch exit"))
 hl.bind("SUPER + Q", hl.dsp.window.float({ action = "toggle" }))
@@ -169,9 +171,9 @@ hl.bind("SUPER + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
 hl.bind("SUPER + SHIFT + up",    hl.dsp.window.move({ direction = "up" }))
 hl.bind("SUPER + SHIFT + down",  hl.dsp.window.move({ direction = "down" }))
 
--- Enter workspace view mode (SUPER + V) / move mode (SUPER + M)
+-- Enter workspace view mode (SUPER + V) / move mode (SUPER + SHIFT + M)
 hl.bind("SUPER + V", hl.dsp.submap("view_workspace"))
-hl.bind("SUPER + M", hl.dsp.submap("move_workspace"))
+hl.bind("SUPER + SHIFT + M", hl.dsp.submap("move_workspace"))
 
 -- Special workspace (scratchpad)
 hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
@@ -233,7 +235,7 @@ hl.define_submap("view_workspace", function()
     hl.bind("escape", hl.dsp.submap("reset"))
 end)
 
--- Press SUPER + M, then a number/keypad key.
+-- Press SUPER + SHIFT + M, then a number/keypad key.
 hl.define_submap("move_workspace", function()
     for i = 1, 10 do
         local key = tostring(i % 10)
