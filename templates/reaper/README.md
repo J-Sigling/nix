@@ -17,7 +17,7 @@ Useful variants:
 ```bash
 REAPER_NO_AUTOSTART=1 nix develop   # shell only, no REAPER
 nix develop -c nix ...              # run a command, no REAPER
-reaper song.RPP                     # system REAPER, outside the shell
+reaper project.rpp                  # system REAPER, outside the shell
 ```
 
 The dev shell puts PipeWire's JACK client ahead of REAPER's bundled
@@ -27,10 +27,17 @@ choose **ALSA** under **Options → Preferences → Audio → Device**.
 ## Layout
 
 ```
-song.RPP      REAPER project
+project.rpp   REAPER project with starter tracks and folders
 media/        recorded/imported audio (ignored by Git)
 renders/      mixes and bounces (ignored by Git)
 ```
+
+Starter tracks:
+
+- `GTR BUS` (folder): `GTR DI`, `GTR L`, `PLINI SOLO` (Archetype Plini X), `GTR R`
+- `BASS` (folder): `BASS DI`, `BASS DIRT` — `ReaPitch` on the folder shifts it down one octave (`-12` semitones) for recording bass with a guitar; bypass it when using a real bass
+- `DRUMS`
+- `AMBIENT`
 
 When saving, use **File → Save project as** with:
 
@@ -45,7 +52,7 @@ between machines. REAPER's own default for new projects can be set in
 
 - Sample rate: 48 kHz
 - Buffer: 128 samples
-- REAPER: 7.55
+- REAPER: 7.86
 - Plugins:
   - Neural DSP ... (VST3, via yabridge)
 
