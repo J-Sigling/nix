@@ -145,7 +145,7 @@ hl.layer_rule({
 -- Application shortcuts
 hl.bind("SUPER + K", hl.dsp.exec_cmd("kitty"))
 hl.bind("SUPER + B", hl.dsp.exec_cmd("brave"))
-hl.bind("SUPER + M", hl.dsp.exec_cmd("spotify"))
+hl.bind("SUPER + S", hl.dsp.exec_cmd("spotify"))
 hl.bind("SUPER + G", hl.dsp.exec_cmd("steam"))
 hl.bind("SUPER + C", hl.dsp.exec_cmd("discord"))
 hl.bind("SUPER + D", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
@@ -171,9 +171,9 @@ hl.bind("SUPER + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
 hl.bind("SUPER + SHIFT + up",    hl.dsp.window.move({ direction = "up" }))
 hl.bind("SUPER + SHIFT + down",  hl.dsp.window.move({ direction = "down" }))
 
--- Enter workspace view mode (SUPER + V) / move mode (SUPER + SHIFT + M)
+-- Enter workspace view mode (SUPER + V) / move mode (SUPER + M)
 hl.bind("SUPER + V", hl.dsp.submap("view_workspace"))
-hl.bind("SUPER + SHIFT + M", hl.dsp.submap("move_workspace"))
+hl.bind("SUPER + M", hl.dsp.submap("move_workspace"))
 
 -- Special workspace (scratchpad)
 hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
@@ -184,6 +184,9 @@ hl.bind("SUPER + left",  hl.dsp.focus({ workspace = "e-1" }))
 
 -- Noctalia control center (window switching is ALT+TAB)
 hl.bind("SUPER + TAB", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))
+
+-- Region screenshot (Noctalia's built-in snipper)
+hl.bind("CTRL + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 
 -- Media keys (work even when the screen is locked)
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("noctalia msg volume-mute"),   { locked = true })
@@ -235,7 +238,7 @@ hl.define_submap("view_workspace", function()
     hl.bind("escape", hl.dsp.submap("reset"))
 end)
 
--- Press SUPER + SHIFT + M, then a number/keypad key.
+-- Press SUPER + M, then a number/keypad key.
 hl.define_submap("move_workspace", function()
     for i = 1, 10 do
         local key = tostring(i % 10)
