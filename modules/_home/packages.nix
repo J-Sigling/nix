@@ -23,5 +23,6 @@
   ]
   ++ (with pkgsUnstable; [
     opencode
+    opencode-desktop
   ]);
 }
