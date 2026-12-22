@@ -115,7 +115,7 @@ hl.window_rule({
 })
 
 -- Open these apps silently on workspace 1.
-for _, app in ipairs({ "scrooge" }) do
+for _, app in ipairs({ "scrooge", "slice-test" }) do
     hl.window_rule({
         name      = app .. "-initial-workspace",
         match     = { initial_title = "^(" .. app .. ")$" },
