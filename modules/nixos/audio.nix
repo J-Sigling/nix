@@ -3,8 +3,8 @@
   # compatibility) is enabled in modules/nixos/common.nix; this module adds the
   # parts REAPER and yabridge need on top of it.
   #
-  # Why a separate module? Adding a feature = adding a file. The host imports it
-  # through modules/nixos/base.nix like every other feature.
+  # Only the `snake` host imports this. The `nixos` host does not need the
+  # music-production audio stack.
   ...
 }:
 {
@@ -20,9 +20,10 @@
     # Realtime scheduling for audio work. Without this, yabridge warns about
     # RLIMIT_RTTIME and plugins can xrun under load.
     #
-    # The `realtime` group is created here; users are added to it in
-    # modules/nixos/users/siglaz.nix.
+    # The `realtime` group and membership are defined here because only hosts
+    # with the music-production audio stack need them.
     users.groups.realtime = { };
+    users.users.siglaz.extraGroups = [ "realtime" ];
 
     security.pam.loginLimits = [
       {

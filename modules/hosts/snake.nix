@@ -15,6 +15,9 @@
       # Shared features.
       self.modules.nixos.base
 
+      # Machine-specific feature: music-production audio stack.
+      self.modules.nixos.audio
+
       # Machine-specific feature: NVIDIA driver.
       self.modules.nixos.nvidia
 
@@ -25,7 +28,12 @@
       # original flake.nix module order.
       inputs.home-manager.nixosModules.home-manager
 
-      { networking.hostName = "snake"; }
+      {
+        networking.hostName = "snake";
+
+        # REAPER, yabridge and the installer Wine are only needed on Snake.
+        home-manager.users.siglaz.imports = [ ../_home/music.nix ];
+      }
     ];
   };
 }

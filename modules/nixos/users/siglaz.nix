@@ -14,7 +14,6 @@
         "dialout"
         "docker"
         "video"
-        "realtime"
       ];
     };
   };
